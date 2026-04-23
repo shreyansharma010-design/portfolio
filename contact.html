@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@shreyan — Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #050a0f; --surface: #0d1a26; --accent: #00ff9d; --accent2: #00cfff; --accent3: #ff3e6c; --text: #c8d8e8; --muted: #4a6a82; --border: #1a3a52; --glow: 0 0 20px rgba(0,255,157,0.3); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; font-size: 16px; overflow-x: hidden; cursor: none; }
+  .cursor { width: 14px; height: 14px; background: var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); box-shadow: 0 0 12px var(--accent); }
+  .cursor-ring { width: 36px; height: 36px; border: 1.5px solid var(--accent2); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all 0.18s ease; opacity: 0.7; }
+  body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,157,0.015) 2px, rgba(0,255,157,0.015) 4px); pointer-events: none; z-index: 1000; }
+
+  nav { position: fixed; top: 0; width: 100%; background: rgba(5,10,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 500; padding: 0 2rem; }
+  .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: 'Orbitron', monospace; font-size: 1.1rem; color: var(--accent); text-shadow: var(--glow); letter-spacing: 2px; text-decoration: none; }
+  .logo span { color: var(--accent2); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: var(--muted); text-decoration: none; font-family: 'Share Tech Mono', monospace; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+  nav ul a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s; }
+  nav ul a:hover, nav ul a.active { color: var(--accent); }
+  nav ul a:hover::after, nav ul a.active::after { width: 100%; }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 100px 2rem 60px; }
+  .page-header { margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.7s 0.2s forwards; }
+  .page-label { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--accent2); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .page-title { font-family: 'Orbitron', monospace; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; color: #fff; }
+  .page-title .hl { color: var(--accent); }
+
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info p { color: var(--muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: var(--text); font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; padding: 0.8rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; transition: border-color 0.2s, color 0.2s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link .cl-icon { font-size: 1.1rem; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--accent2); letter-spacing: 2px; text-transform: uppercase; }
+  .form-group input, .form-group textarea, .form-group select { background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 0.8rem 1rem; color: var(--text); font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; resize: none; appearance: none; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 12px rgba(0,255,157,0.1); }
+  .form-group textarea { height: 130px; }
+  .form-group select option { background: var(--surface); }
+  .btn-submit { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.9rem 2rem; border-radius: 5px; cursor: none; transition: background 0.25s, color 0.25s, box-shadow 0.25s; align-self: flex-start; }
+  .btn-submit:hover { background: var(--accent); color: var(--bg); box-shadow: var(--glow); }
+
+  .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--surface); border: 1px solid var(--accent); border-radius: 6px; padding: 1rem 1.5rem; font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--accent); z-index: 9999; transform: translateY(80px); opacity: 0; transition: all 0.4s ease; pointer-events: none; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; }
+  footer span { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 768px) { .contact-layout { grid-template-columns: 1fr; gap: 2rem; } nav ul { gap: 1rem; } }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Shreyan<span>.dev</span></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="tips.html">Cyber Tips</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="page-label">> /contact/init_connection.sh</div>
+    <h1 class="page-title">Get In <span class="hl">Touch</span></h1>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info fade-in">
+      <p>Interested in connecting, collaborating on security projects, or just want to talk about ethical hacking? Feel free to reach out — I'm always happy to learn from and connect with others in the community.</p>
+      <div class="contact-links">
+        <a href="mailto:shreyansharma010@gmail.com" class="contact-link">
+          <span class="cl-icon">📧</span> shreyansharma010@gmail.com
+        </a>
+      </div>
+    </div>
+
+    <div class="fade-in">
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="fname" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="femail" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select id="fsubject">
+            <option value="">-- Select Topic --</option>
+            <option>Collaboration / Learning Together</option>
+            <option>Security Question</option>
+            <option>Intership</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="fmessage" placeholder="What's on your mind?"></textarea>
+        </div>
+        <button class="btn-submit" id="submitBtn">TRANSMIT →</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built with <span>&lt;/&gt;</span> by <span>@shreyan</span> · Stay ethical. Keep learning.</p>
+</footer>
+
+<div class="toast" id="toast">✓ Message transmitted successfully</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAH2GziXnGFR_EXTtINkFoxf3PgQFSxZKo",
+    authDomain: "portfoliomine-91113.firebaseapp.com",
+    projectId: "portfoliomine-91113",
+    storageBucket: "portfoliomine-91113.firebasestorage.app",
+    messagingSenderId: "588828677973",
+    appId: "1:588828677973:web:6bb3595124d56bc95bc1dc"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+    setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 60);
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1.8)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; });
+  });
+
+  // Scroll fade-in
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Form submit → Firestore
+  document.getElementById('submitBtn').addEventListener('click', async () => {
+    const name    = document.getElementById('fname').value.trim();
+    const email   = document.getElementById('femail').value.trim();
+    const subject = document.getElementById('fsubject').value;
+    const msg     = document.getElementById('fmessage').value.trim();
+    const btn     = document.getElementById('submitBtn');
+    const t       = document.getElementById('toast');
+
+    if (!name || !email || !msg) {
+      t.textContent = '⚠ Please fill all required fields';
+      t.style.borderColor = 'var(--accent3)';
+      t.style.color = 'var(--accent3)';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+      return;
+    }
+
+    btn.textContent = 'TRANSMITTING...';
+    btn.disabled = true;
+    btn.style.opacity = '0.6';
+
+    try {
+      await addDoc(collection(db, 'messages'), {
+        name,
+        email,
+        subject: subject || 'No subject selected',
+        message: msg,
+        sentAt: serverTimestamp()
+      });
+
+      t.textContent = '✓ Message transmitted successfully';
+      t.style.borderColor = 'var(--accent)';
+      t.style.color = 'var(--accent)';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+
+      document.getElementById('fname').value = '';
+      document.getElementById('femail').value = '';
+      document.getElementById('fmessage').value = '';
+      document.getElementById('fsubject').value = '';
+
+    } catch (err) {
+      console.error('Firebase error:', err);
+      t.textContent = '✗ Transmission failed. Try again.';
+      t.style.borderColor = 'var(--accent3)';
+      t.style.color = 'var(--accent3)';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 4000);
+    } finally {
+      btn.textContent = 'TRANSMIT →';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    }
+  });
+</script>
+</body>
+</html>

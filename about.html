@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@shreyan — About</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #050a0f; --surface: #0d1a26; --accent: #00ff9d; --accent2: #00cfff; --accent3: #ff3e6c; --text: #c8d8e8; --muted: #4a6a82; --border: #1a3a52; --glow: 0 0 20px rgba(0,255,157,0.3); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; font-size: 16px; overflow-x: hidden; cursor: none; }
+  .cursor { width: 14px; height: 14px; background: var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); box-shadow: 0 0 12px var(--accent); }
+  .cursor-ring { width: 36px; height: 36px; border: 1.5px solid var(--accent2); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all 0.18s ease; opacity: 0.7; }
+  body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,157,0.015) 2px, rgba(0,255,157,0.015) 4px); pointer-events: none; z-index: 1000; }
+
+  nav { position: fixed; top: 0; width: 100%; background: rgba(5,10,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 500; padding: 0 2rem; }
+  .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: 'Orbitron', monospace; font-size: 1.1rem; color: var(--accent); text-shadow: var(--glow); letter-spacing: 2px; text-decoration: none; }
+  .logo span { color: var(--accent2); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: var(--muted); text-decoration: none; font-family: 'Share Tech Mono', monospace; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+  nav ul a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s; }
+  nav ul a:hover, nav ul a.active { color: var(--accent); }
+  nav ul a:hover::after, nav ul a.active::after { width: 100%; }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 100px 2rem 60px; }
+  .page-header { margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.7s 0.2s forwards; }
+  .page-label { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--accent2); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .page-title { font-family: 'Orbitron', monospace; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; color: #fff; }
+  .page-title .hl { color: var(--accent); }
+
+  .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--text); line-height: 1.8; margin-bottom: 1rem; font-size: 1rem; }
+  .about-text p span { color: var(--accent); font-weight: 600; }
+
+  .status-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  .status-box { flex: 1; min-width: 130px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem 1rem; text-align: center; }
+  .status-emoji { font-size: 1.4rem; display: block; margin-bottom: 0.4rem; }
+  .status-val { font-family: 'Orbitron', monospace; font-size: 1rem; color: var(--accent2); font-weight: 700; display: block; margin-bottom: 4px; }
+  .status-lbl { font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  .skill-bars { margin-top: 2rem; }
+  .skill-item { margin-bottom: 1.2rem; }
+  .skill-label { display: flex; justify-content: space-between; font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; color: var(--text); margin-bottom: 5px; }
+  .skill-label .pct { color: var(--accent); }
+  .skill-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; width: 0; transition: width 1.5s ease; }
+
+  .cert-single { background: var(--surface); border: 1px solid var(--accent2); border-radius: 10px; padding: 2rem 1.5rem; text-align: center; position: relative; overflow: hidden; }
+  .cert-single::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .cert-single .cert-emoji { font-size: 3rem; display: block; margin-bottom: 0.8rem; }
+  .cert-single .cert-short { font-family: 'Orbitron', monospace; font-size: 1.4rem; font-weight: 700; color: var(--accent); text-shadow: var(--glow); letter-spacing: 3px; margin-bottom: 0.4rem; }
+  .cert-single .cert-fullname { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--accent2); letter-spacing: 1px; line-height: 1.5; margin-bottom: 1rem; }
+  .cert-single .cert-status { display: inline-block; padding: 4px 14px; border-radius: 20px; font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; background: rgba(0,255,157,0.1); color: var(--accent); border: 1px solid rgba(0,255,157,0.3); }
+
+  .tag { font-size: 0.68rem; font-family: 'Share Tech Mono', monospace; padding: 2px 7px; border-radius: 3px; background: rgba(0,255,157,0.07); color: var(--accent); border: 1px solid rgba(0,255,157,0.2); }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; }
+  footer span { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 768px) { .about-layout { grid-template-columns: 1fr; gap: 2rem; } nav ul { gap: 1rem; } }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Shreyan<span>.dev</span></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="tips.html">Cyber Tips</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="page-label">> /about/me.json</div>
+    <h1 class="page-title">About <span class="hl">Me</span></h1>
+  </div>
+
+  <div class="about-layout">
+    <div class="about-text fade-in">
+      <p>I'm a <span>cybersecurity enthusiast</span> at the beginning of my journey into ethical hacking and offensive security. I'm passionate about understanding how systems get compromised — so I can help defend them.</p>
+      <p>I spend my time learning through <span>labs, CTF challenges, and hands-on practice</span> with tools like Kali Linux, Burp Suite, and Nmap. I'm focused on building a strong foundation before diving into real-world testing.</p>
+      <div class="status-row">
+        <div class="status-box">
+          <span class="status-emoji">📚</span>
+          <span class="status-val">Learning</span>
+          <span class="status-lbl">Current Phase</span>
+        </div>
+        <div class="status-box">
+          <span class="status-emoji">🎯</span>
+          <span class="status-val">Active</span>
+          <span class="status-lbl">CTF Practice</span>
+        </div>
+        <div class="status-box">
+          <span class="status-emoji">🚀</span>
+          <span class="status-val">Soon</span>
+          <span class="status-lbl">Bug Bounty</span>
+        </div>
+      </div>
+
+      <div class="skill-bars" style="margin-top: 2.5rem;">
+        <div class="skill-item">
+          <div class="skill-label"><span>Web App Pentesting</span><span class="pct">25%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="25"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>Network Security</span><span class="pct">15%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="15"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>Linux & Scripting</span><span class="pct">45%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="45"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>Security Fundamentals</span><span class="pct">70%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="70"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-in">
+      <h3 style="font-family:'Share Tech Mono',monospace;font-size:0.78rem;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.2rem;">Certification</h3>
+      <div class="cert-single">
+        <span class="cert-emoji">🏆</span>
+        <div class="cert-short">CEH·ISE</div>
+        <div class="cert-fullname">Certified Ethical Hacking<br>& IT Security Expert</div>
+        <span class="cert-status">✓ CERTIFIED</span>
+      </div>
+
+      <div style="margin-top: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;">
+        <h3 style="font-family:'Share Tech Mono',monospace;font-size:0.72rem;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;">Current Stack</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="tag">Kali Linux</span><span class="tag">Python</span><span class="tag">Bash</span>
+          <span class="tag">Burp Suite</span><span class="tag">Nmap</span><span class="tag">Wireshark</span>
+          <span class="tag">Metasploit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built with <span>&lt;/&gt;</span> by <span>@shreyan</span> · Stay ethical. Keep learning.</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+    setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 60);
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-bars').forEach(el => barObs.observe(el));
+</script>
+</body>
+</html>

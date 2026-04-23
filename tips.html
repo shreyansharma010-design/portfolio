@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@shreyan — Cyber Tips</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #050a0f; --surface: #0d1a26; --accent: #00ff9d; --accent2: #00cfff; --text: #c8d8e8; --muted: #4a6a82; --border: #1a3a52; --glow: 0 0 20px rgba(0,255,157,0.3); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; font-size: 16px; overflow-x: hidden; cursor: none; }
+  .cursor { width: 14px; height: 14px; background: var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); box-shadow: 0 0 12px var(--accent); }
+  .cursor-ring { width: 36px; height: 36px; border: 1.5px solid var(--accent2); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all 0.18s ease; opacity: 0.7; }
+  body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,157,0.015) 2px, rgba(0,255,157,0.015) 4px); pointer-events: none; z-index: 1000; }
+
+  nav { position: fixed; top: 0; width: 100%; background: rgba(5,10,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 500; padding: 0 2rem; }
+  .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: 'Orbitron', monospace; font-size: 1.1rem; color: var(--accent); text-shadow: var(--glow); letter-spacing: 2px; text-decoration: none; }
+  .logo span { color: var(--accent2); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: var(--muted); text-decoration: none; font-family: 'Share Tech Mono', monospace; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+  nav ul a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s; }
+  nav ul a:hover, nav ul a.active { color: var(--accent); }
+  nav ul a:hover::after, nav ul a.active::after { width: 100%; }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 100px 2rem 60px; }
+  .page-header { margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.7s 0.2s forwards; }
+  .page-label { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--accent2); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .page-title { font-family: 'Orbitron', monospace; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; color: #fff; }
+  .page-title .hl { color: var(--accent); }
+
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+  .tip-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; position: relative; transition: transform 0.25s, box-shadow 0.25s; }
+  .tip-card:hover { transform: translateY(-4px); box-shadow: 0 10px 35px rgba(0,255,157,0.1); border-color: rgba(0,255,157,0.3); }
+  .tip-number { font-family: 'Orbitron', monospace; font-size: 2rem; font-weight: 900; color: rgba(0,255,157,0.08); position: absolute; top: 1rem; right: 1.2rem; }
+  .tip-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .tip-title { font-weight: 700; font-size: 1.05rem; color: #fff; margin-bottom: 0.5rem; }
+  .tip-body { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+  .tip-body code { font-family: 'Share Tech Mono', monospace; background: rgba(0,0,0,0.4); padding: 1px 5px; border-radius: 3px; color: var(--accent2); font-size: 0.8rem; }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; }
+  footer span { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 768px) { nav ul { gap: 1rem; } }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Shreyan<span>.dev</span></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="tips.html" class="active">Cyber Tips</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="page-label">> /security/tips.md</div>
+    <h1 class="page-title">Cyber <span class="hl">Tips</span></h1>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card fade-in">
+      <div class="tip-number">01</div>
+      <div class="tip-icon">🔑</div>
+      <div class="tip-title">Use a Password Manager</div>
+      <div class="tip-body">Never reuse passwords. Use tools like <code>Bitwarden</code> or <code>1Password</code> to generate and store unique, strong passwords for every account.</div>
+    </div>
+    <div class="tip-card fade-in">
+      <div class="tip-number">02</div>
+      <div class="tip-icon">🛡️</div>
+      <div class="tip-title">Enable MFA Everywhere</div>
+      <div class="tip-body">Multi-factor authentication blocks 99.9% of automated attacks. Prefer <code>TOTP apps</code> (Authy, Google Authenticator) over SMS-based 2FA which is vulnerable to SIM-swapping.</div>
+    </div>
+    <div class="tip-card fade-in">
+      <div class="tip-number">03</div>
+      <div class="tip-icon">🌐</div>
+      <div class="tip-title">Audit Your Network</div>
+      <div class="tip-body">Scan your network with <code>nmap -sV 192.168.1.0/24</code> to discover open ports and unexpected devices. Every open port is an attack surface.</div>
+    </div>
+    <div class="tip-card fade-in">
+      <div class="tip-number">04</div>
+      <div class="tip-icon">🔒</div>
+      <div class="tip-title">Encrypt Sensitive Data</div>
+      <div class="tip-body">Use <code>AES-256</code> for data at rest and enforce <code>TLS 1.3</code> for data in transit. Never store passwords in plaintext — use bcrypt or Argon2 with proper salting.</div>
+    </div>
+    <div class="tip-card fade-in">
+      <div class="tip-number">05</div>
+      <div class="tip-icon">📧</div>
+      <div class="tip-title">Beware Phishing Attacks</div>
+      <div class="tip-body">Verify sender domains carefully. Attackers use typosquatting (<code>g00gle.com</code>) and urgency tactics. Never enter credentials from links inside emails.</div>
+    </div>
+    <div class="tip-card fade-in">
+      <div class="tip-number">06</div>
+      <div class="tip-icon">🔄</div>
+      <div class="tip-title">Keep Systems Updated</div>
+      <div class="tip-body">Many breaches exploit known, already-patched vulnerabilities. Enable automatic OS updates and use <code>npm audit</code> or Dependabot to catch vulnerable dependencies.</div>
+    </div>
+    <div class="tip-card fade-in">
+      <div class="tip-number">07</div>
+      <div class="tip-icon">🕵️</div>
+      <div class="tip-title">Monitor Your Logs</div>
+      <div class="tip-body">Set up centralized logging with <code>ELK Stack</code> or <code>Splunk</code>. Alert on failed logins, privilege escalation, and unusual outbound connections.</div>
+    </div>
+    <div class="tip-card fade-in">
+      <div class="tip-number">08</div>
+      <div class="tip-icon">⚡</div>
+      <div class="tip-title">Practice Least Privilege</div>
+      <div class="tip-body">Grant users only the permissions they need. Avoid running services as <code>root</code>. Use IAM roles in cloud environments and rotate access keys regularly.</div>
+    </div>
+    <div class="tip-card fade-in">
+      <div class="tip-number">09</div>
+      <div class="tip-icon">💾</div>
+      <div class="tip-title">Backup the 3-2-1 Way</div>
+      <div class="tip-body">Keep <code>3</code> copies of data, on <code>2</code> different media, with <code>1</code> offsite. Ransomware can't hold you hostage if you have clean, verified backups.</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Built with <span>&lt;/&gt;</span> by <span>@shreyan</span> · Stay ethical. Keep learning.</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+    setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 60);
+  });
+  document.querySelectorAll('.tip-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1.8)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; });
+  });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 60); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
